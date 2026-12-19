@@ -88,7 +88,7 @@ body.sheet-open{overflow:hidden}
   display:none;
   position:relative;
   z-index:1;
-  padding:calc(env(safe-area-inset-top, 0px) + 8px) 16px 90px;
+  padding:calc(env(safe-area-inset-top, 0px) + 8px) 16px 84px;
 }
 .page.active{display:block;animation:pageIn .26s ease both}
 @keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -162,9 +162,20 @@ body.sheet-open{overflow:hidden}
 .add-vehicle:active{transform:scale(.94);background:rgba(56,189,248,.18)}
 .add-vehicle .ic{width:19px;height:19px}
 .hero-divider{height:1px;background:rgba(255,255,255,.07);margin:6px 0 6px}
-.mile-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:5px;padding:0 2px}
+.mile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;padding:0 2px;min-height:17px}
 .mile-head label{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.01em}
-.mile-hint{font-size:10.5px;color:var(--faint)}
+.mile-date{
+  display:inline-flex;align-items:center;gap:3px;
+  border:1px solid rgba(56,189,248,.24);
+  background:rgba(56,189,248,.09);
+  color:#8fd8f8;
+  font-size:10px;font-weight:700;letter-spacing:-0.01em;
+  line-height:1.1;padding:2px 6px 2px 7px;border-radius:999px;
+  cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;
+  transition:background .2s,transform .15s ease;
+}
+.mile-date:active{transform:scale(.95);background:rgba(56,189,248,.17)}
+.mile-date .ic{width:10px;height:10px;stroke-width:2.1;opacity:.85}
 .mile-box{
   display:flex;align-items:center;gap:6px;
   background:rgba(7,12,23,.72);
@@ -980,6 +991,7 @@ function seedState(){
     displacement: 2998,
     fuel: '가솔린',
     mileage: 65407,
+    mileageUpdatedAt: '2026-10-11',
     items: defaultItems(),
     records: [
       { id:'rec-01', itemKey:'engineOil',  date:'2026-01-15', mileage:60826, cost:0, shop:HANDOK, memo:'엔진오일 서비스 (BMW TwinPower 6.5L · 오일필터 세트)' },
@@ -1020,6 +1032,7 @@ function normalizeState(raw){
     });
     if (!Array.isArray(v.records)) v.records = [];
     v.mileage = Number(v.mileage) || 0;
+    if (!parseDate(v.mileageUpdatedAt)) v.mileageUpdatedAt = todayISO();
     v.records = v.records.filter(function(r){ return r && ITEM_BY_KEY[r.itemKey] && parseDate(r.date); }).map(function(r){
       return {
         id: r.id || uid('rec'),
@@ -1040,7 +1053,7 @@ function loadState(){
     var raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
       var parsed = normalizeState(JSON.parse(raw));
-      if (parsed) return parsed;
+      if (parsed) { saveState(parsed); return parsed; }
     }
   } catch (e) { /* storage unavailable → in-memory */ }
   if (memoryStore) return memoryStore;
@@ -1140,7 +1153,10 @@ function heroHTML(v){
       '<button class="add-vehicle" type="button" data-action="add-vehicle" aria-label="차량 추가">' + icon('plus') + '</button>' +
     '</div>' +
     '<div class="hero-divider"></div>' +
-    '<div class="mile-head"><label for="mileInput">현재 주행거리</label><span class="mile-hint">입력하면 바로 재계산</span></div>' +
+    '<div class="mile-head"><label for="mileInput">현재 주행거리</label>' +
+      '<button class="mile-date" id="mileDateBtn" type="button" data-action="mile-date" aria-label="주행거리 기준일 변경 (' + dotDate(v.mileageUpdatedAt) + ' 기준)" title="주행거리 기준일 변경">' +
+        '<span id="mileDateText">' + shortDotDate(v.mileageUpdatedAt) + ' 기준</span>' + icon('edit') +
+      '</button></div>' +
     '<div class="mile-box">' +
       '<input id="mileInput" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="' + fmt(v.mileage) + '" aria-label="현재 주행거리 km">' +
       '<span class="mile-unit">km</span>' +
@@ -1197,6 +1213,13 @@ var mileageDraft = null;
 
 function renderHero(){
   $('#hero').innerHTML = heroHTML(activeVehicle());
+}
+function updateMileDateBadge(){
+  var v = activeVehicle();
+  var txt = $('#mileDateText');
+  var btn = $('#mileDateBtn');
+  if (txt) txt.textContent = shortDotDate(v.mileageUpdatedAt) + ' 기준';
+  if (btn) btn.setAttribute('aria-label', '주행거리 기준일 변경 (' + dotDate(v.mileageUpdatedAt) + ' 기준)');
 }
 function renderGauges(override){
   var v = activeVehicle();
@@ -1546,6 +1569,23 @@ function vehicleFormSheet(mode, vehicleId){
   };
 }
 
+/* ── Mileage date sheet ── */
+function mileageDateSheet(){
+  var v = activeVehicle();
+  var val = parseDate(v.mileageUpdatedAt) ? v.mileageUpdatedAt : todayISO();
+  return {
+    html:
+      '<div class="sheet-handle"></div>' +
+      '<div class="sheet-head"><h3>주행거리 기준일</h3><button class="sheet-x" type="button" data-action="sheet-close" aria-label="닫기">' + icon('close') + '</button></div>' +
+      '<p class="confirm-msg">현재 주행거리 <b>' + fmt(v.mileage) + ' km</b>를 마지막으로 확인한 날짜예요. 날짜를 바꾸면 홈 화면에 바로 반영돼요.</p>' +
+      '<form id="mileDateForm" novalidate>' +
+        '<div class="form-error" id="formError" role="alert"></div>' +
+        '<div class="field"><label for="mileDateInput">기준일</label><input id="mileDateInput" name="mileDate" type="date" value="' + esc(val) + '" max="' + todayISO() + '"></div>' +
+        '<div class="sheet-actions"><button class="btn-primary" type="submit">기준일 저장</button></div>' +
+      '</form>'
+  };
+}
+
 /* ── Maintenance record form sheet ── */
 function recordFormSheet(mode, recordId, presetItemKey){
   return function(){
@@ -1599,7 +1639,7 @@ function switchVehicle(id){
   closeAllSheets();
   showToast(v.model + ' 차량으로 전환했어요');
 }
-function commitMileage(full){
+function commitMileage(full, explicit){
   var v = activeVehicle();
   var input = $('#mileInput');
   if (!input) return;
@@ -1612,10 +1652,15 @@ function commitMileage(full){
   }
   var next = Math.min(Number(digits), 2000000);
   var changed = next !== v.mileage;
-  if (changed) {
+  var today = todayISO();
+  var dateChanged = v.mileageUpdatedAt !== today;
+  if (changed || (explicit && dateChanged)) {
     v.mileage = next;
+    v.mileageUpdatedAt = today;
     v.updatedAt = new Date().toISOString();
     saveState();
+    showToast(changed ? '주행거리를 저장했어요' : '주행거리 기준일을 오늘로 업데이트했어요');
+  } else if (explicit) {
     showToast('주행거리를 저장했어요');
   }
   mileageDraft = null;
@@ -1626,6 +1671,7 @@ function commitMileage(full){
     // The gauges already show the live value typed into the input, so only refresh when the value had to be clamped.
     input.value = fmt(next);
     if (Number(digits) !== next) renderGauges();
+    updateMileDateBadge();
     renderHistory();
     renderManage();
   }
@@ -1676,10 +1722,24 @@ function applyInterval(itemKey){
 function handleSubmit(e){
   var form = e.target;
   if (!form || !form.id) return;
-  if (form.id === 'vehicleForm' || form.id === 'recordForm') e.preventDefault();
+  if (form.id === 'vehicleForm' || form.id === 'recordForm' || form.id === 'mileDateForm') e.preventDefault();
   else return;
   var errEl = form.querySelector('#formError');
   function showErr(msg){ if (errEl) { errEl.textContent = msg; errEl.classList.add('show'); } }
+
+  if (form.id === 'mileDateForm') {
+    var dateVal = form.mileDate.value;
+    if (!parseDate(dateVal)) return showErr('기준일을 선택해 주세요.');
+    if (dateVal > todayISO()) return showErr('기준일은 오늘 이후로 설정할 수 없어요.');
+    var vd = activeVehicle();
+    vd.mileageUpdatedAt = dateVal;
+    vd.updatedAt = new Date().toISOString();
+    saveState();
+    renderAll();
+    closeSheet();
+    showToast('주행거리 기준일을 저장했어요');
+    return;
+  }
 
   if (form.id === 'vehicleForm') {
     var mode = form.dataset.mode;
@@ -1708,7 +1768,9 @@ function handleSubmit(e){
     if (mode === 'edit') {
       var v = vehicleById(id);
       if (!v) return;
+      var prevMileage = v.mileage;
       Object.assign(v, payload);
+      if (v.mileage !== prevMileage) v.mileageUpdatedAt = todayISO();
       v.updatedAt = new Date().toISOString();
       saveState();
       renderAll();
@@ -1719,6 +1781,7 @@ function handleSubmit(e){
         id: uid('veh'),
         items: defaultItems(),
         records: [],
+        mileageUpdatedAt: todayISO(),
         createdAt: new Date().toISOString()
       }, payload);
       state.vehicles.push(nv);
@@ -1819,7 +1882,8 @@ document.addEventListener('click', function(e){
     return;
   }
   if (action === 'interval-apply') { applyInterval(t.dataset.item); return; }
-  if (action === 'mile-save') { commitMileage(true); return; }
+  if (action === 'mile-date') { openSheet(mileageDateSheet, false); return; }
+  if (action === 'mile-save') { commitMileage(true, true); return; }
   if (action === 'guide-toggle') {
     el = t.closest('.guide-card');
     if (!el) return;
@@ -1882,7 +1946,7 @@ document.addEventListener('keydown', function(e){
   if (e.key === 'Escape' && sheetStack.length) { closeSheet(); return; }
   if (e.key === 'Enter' && e.target && e.target.id === 'mileInput') {
     e.preventDefault();
-    e.target.blur();
+    commitMileage(true, true);
   }
 });
 
