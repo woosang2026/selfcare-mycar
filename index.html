@@ -650,6 +650,67 @@ body.sheet-open{overflow:hidden}
 .note-wrap textarea{width:100%;min-height:58px;background:rgba(7,12,23,.7);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:inherit;font-size:13px;letter-spacing:-0.01em;padding:9px 11px;outline:none;resize:none;line-height:1.5}
 .note-wrap textarea::placeholder{color:var(--faint)}
 .note-wrap textarea:focus{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+.acc-card:not(.open) .acc-tag{display:none}
+
+/* ── Master clean layout (hero + 4 sub-tabs) ──────────────── */
+.m-hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(158deg,#1a2842 0%,#162033 52%,#131c2e 100%);
+  border:1px solid rgba(255,255,255,.085);
+  border-radius:22px;padding:12px 12px 10px;
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.85);
+}
+.m-hero::after{content:"";position:absolute;width:220px;height:220px;right:-95px;top:-125px;background:radial-gradient(closest-side,rgba(56,189,248,.17),rgba(56,189,248,0) 72%);pointer-events:none}
+.mh-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mh-cell{
+  min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:rgba(7,12,23,.5);border:1px solid var(--line);border-radius:14px;
+  padding:9px 4px 8px;color:inherit;font:inherit;letter-spacing:inherit;text-align:center;
+  cursor:pointer;transition:transform .15s ease,background .2s,border-color .2s;
+}
+.mh-cell:active{transform:scale(.97);background:rgba(7,12,23,.72)}
+.mh-label{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;letter-spacing:-0.01em}
+.mh-val{font-size:22px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mh-val em{font-style:normal;font-size:10px;font-weight:800;color:var(--muted);margin-right:2px;vertical-align:3px;letter-spacing:0}
+.mh-cell.is-accent .mh-val{color:#7dd3fc}
+.mh-cell.is-warn .mh-val{color:#fcd34d}
+.mh-sub{font-size:9.5px;font-weight:600;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.mh-meta{position:relative;z-index:1;margin:8px 2px 0;font-size:11px;line-height:1.45;color:var(--muted);letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+.mh-meta b{color:var(--text-2);font-weight:700}
+
+.m-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:4px;margin:10px 0 12px}
+.m-seg-btn{min-width:0;height:36px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:-0.025em;white-space:nowrap;cursor:pointer;padding:0 1px;transition:background .2s,color .2s}
+.m-seg-btn.active{background:linear-gradient(180deg,#52cbfb,#25b2ed);color:#04202e;font-weight:800;box-shadow:0 6px 14px -8px rgba(56,189,248,.7)}
+.m-panel{display:none}
+.m-panel.active{display:block;animation:pageIn .22s ease both}
+
+.prep-issue{width:100%;display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px 10px 10px 11px;margin-bottom:6px;color:inherit;text-align:left;font:inherit;letter-spacing:inherit;cursor:pointer;transition:transform .15s ease,background .2s}
+.prep-issue:active{transform:scale(.985);background:#18243a}
+.pi-ic{width:30px;height:30px;border-radius:10px;background:rgba(56,189,248,.1);color:var(--accent);display:grid;place-items:center;flex:none}
+.pi-ic .ic{width:16px;height:16px}
+.pi-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pi-title{font-size:13.5px;font-weight:700;letter-spacing:-0.015em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi-brief{font-size:11px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prep-issue .acc-chev{transform:rotate(-90deg);flex:none}
+
+.w-sum{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:2px 13px;margin-bottom:8px}
+.w-sum-item{padding:10px 0;border-top:1px solid rgba(255,255,255,.055)}
+.w-sum-item:first-child{border-top:0}
+.ws-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ws-k{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-0.01em;white-space:nowrap}
+.ws-k em{font-style:normal;font-size:9px;font-weight:800;padding:2px 5px;border-radius:999px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+.ws-k em.bad{color:#fda4af;background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.22)}
+.ws-k em.good{color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.22)}
+.ws-v{font-size:12.5px;font-weight:800;color:var(--text);text-align:right;letter-spacing:-0.015em;font-variant-numeric:tabular-nums}
+.ws-v.bad{color:#fda4af}
+.ws-v.est{color:#7dd3fc}
+.ws-v small{font-size:10px;font-weight:800;color:var(--muted);margin-right:2px}
+.ws-note{margin-top:2px;font-size:10.5px;line-height:1.45;color:var(--faint);letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+
+.m-footnote{margin:14px 4px 0;padding-top:10px;border-top:1px solid var(--line)}
+.m-footnote p{margin:0 0 5px;font-size:10.5px;line-height:1.55;color:var(--faint);letter-spacing:-0.01em}
+.m-footnote p:last-child{margin-bottom:0}
+.m-footnote .unk{margin:0 1px;vertical-align:0}
 
 /* ── Bottom nav ───────────────────────────────────────────── */
 .tabbar{
@@ -914,11 +975,12 @@ body.sheet-open{overflow:hidden}
         <h1>이슈·보증</h1>
         <p>BMW X7 통합 마스터 요약 · 확인과 미확인을 구분했어요</p>
       </div>
-      <div class="disclaimer">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11v5.2M12 7.9h.01"/></svg>
-        <span><span class="unk">미확인</span> 배지가 붙은 항목은 아직 확인되지 않아 확정으로 보면 안 되는 내용이에요. 1·2차 통합 마스터 요약 기준이며, 원본 자료 대조가 필요해요.</span>
-      </div>
+      <div id="masterHero"></div>
       <div id="masterBody"></div>
+      <div class="m-footnote" id="masterFootnote">
+        <p><span class="unk">미확인</span> 배지가 붙은 항목은 아직 확인되지 않아 확정으로 보면 안 되는 내용이에요. 1·2차 통합 마스터 요약 기준이며, 원본 자료 대조가 필요해요.</p>
+        <p>이슈·보증 요약은 어드바이저 상담용 참고 자료예요. 체크박스와 메모는 이 기기에 저장되고, 미확인 항목은 원본 서류로 확인한 뒤 체크해 주세요.</p>
+      </div>
     </section>
 
     <!-- GUIDE -->
@@ -1259,7 +1321,7 @@ const X7_MASTER = {
     account:{ title:'BMW 계정·출고 정보', tagline:'가입일 ≠ 최초 등록일 · 미확인 항목', items:[
       'BMW ConnectedDrive 최초 가입일','My BMW 앱 최초 등록일','차량 최초 계정 연동일','차량 최초 출고일','최초 소유 및 등록 시점'
     ] },
-    visit:{ title:'1/16 점검 체크리스트 · 혜택 확인', tagline:'2027.01.16 점검 예정 · 어드바이저에게 함께 요청할 항목', items:[
+    visit:{ title:'1/16(토) 점검 때 확인할 5가지', tagline:'2027.01.16 점검 예정 · 어드바이저에게 함께 요청할 항목 · 혜택 확인', items:[
       '브레이크 패드 앞/뒤 잔량(mm)·센서 상태·디스크 상태 수치 기록 (경고등 시 BSI 무상) + 저속 쇳소리(패드/디스크 vs 캘리퍼) 구분 진단',
       '엔진오일 소모: 현재 주행거리·보충량(ml) 기재 + 실린더 헤드/블록 가스켓(✓)·오일펌프(✓)·PCV·터보차저 누유/결함 점검 (안심보증 3.0 적용 여부)',
       '하체 소음: "가벼운 이음"으로 넘기지 말고 에어 서스펜션(✓)·볼조인트·허브·너클·차축 유격 점검',
@@ -1679,7 +1741,45 @@ function renderManage(){
 }
 
 /* ────────────────────────────── Master (이슈·보증) rendering ────────────────────────────── */
-var masterOpen = { 'issue-welcome': true };
+var masterOpen = { 'check-visit': true };
+var MASTER_SUB_KEY = 'selfcareMycar.masterSub';
+var MASTER_SUBS = ['prep','issues','warranty','history'];
+var MASTER_SUB_LABEL = { prep:'점검준비', issues:'이슈', warranty:'보증·계정', history:'전체이력' };
+var masterSub = (function(){
+  try {
+    var s = window.sessionStorage.getItem(MASTER_SUB_KEY);
+    return MASTER_SUBS.indexOf(s) !== -1 ? s : 'prep';
+  } catch (e) { return 'prep'; }
+})();
+function applyMasterSub(){
+  document.querySelectorAll('#masterBody .m-seg-btn').forEach(function(b){
+    var on = b.dataset.sub === masterSub;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('#masterBody .m-panel').forEach(function(p){
+    p.classList.toggle('active', p.dataset.sub === masterSub);
+  });
+}
+function setMasterSub(sub, top){
+  if (MASTER_SUBS.indexOf(sub) === -1) return;
+  masterSub = sub;
+  try { window.sessionStorage.setItem(MASTER_SUB_KEY, sub); } catch (e) {}
+  applyMasterSub();
+  if (top) window.scrollTo(0, 0);
+}
+function jumpToIssue(id){
+  Object.keys(masterOpen).forEach(function(k){ if (k.indexOf('issue-') === 0) masterOpen[k] = false; });
+  masterOpen[id] = true;
+  masterSub = 'issues';
+  try { window.sessionStorage.setItem(MASTER_SUB_KEY, masterSub); } catch (e) {}
+  renderMaster();
+  requestAnimationFrame(function(){
+    var card = document.querySelector('#masterBody [data-acc="' + id + '"]');
+    if (card) window.scrollTo(0, Math.max(0, card.getBoundingClientRect().top + window.scrollY - 64));
+    else window.scrollTo(0, 0);
+  });
+}
 function unkBadge(){ return '<span class="unk">미확인</span>'; }
 function unkListHTML(items){
   return '<div class="unk-list">' + items.map(function(u){
@@ -1720,43 +1820,59 @@ function bsiEstimateHTML(m){
   var left = daysBetween(todayMidnight(), d);
   return dotDate(m.bsiEstimateEnd) + ' 추정 · ' + (left >= 0 ? '약 D-' + left + '일' : '약 D+' + (-left) + '일');
 }
-function masterInfoHTML(m){
+function ddayShort(iso){
+  var d = parseDate(iso);
+  if (!d) return null;
+  var n = daysBetween(todayMidnight(), d);
+  return { text: n >= 0 ? 'D-' + n : 'D+' + (-n), past: n < 0, days: n };
+}
+function extWarrantyShort(m){
+  var p = String((m.extendedWarranty && m.extendedWarranty.joined) || '').split('.');
+  if (p.length < 2 || !Number(p[0]) || !Number(p[1])) return '28.03';
+  return String((Number(p[0]) + 2) % 100).padStart(2, '0') + '.' + String(Number(p[1])).padStart(2, '0');
+}
+function basicWarrantyInfo(m){
   var end = parseDate(m.basicWarrantyEnd);
-  var dLeft = end ? daysBetween(todayMidnight(), end) : 0;
-  var warrBadge = dLeft < 0
-    ? '<span class="m-warr expired">기본 보증 만료</span>'
-    : '<span class="m-warr active">기본 보증 D-' + dLeft + '</span>';
-  var warrVal = dotDate(m.basicWarrantyEnd) + (dLeft < 0 ? ' <em>만료 D+' + (-dLeft) + '일</em>' : '');
-  var extW = warrantyDdayHTML(m.extendedWarrantyEnd);
-  var bsiW = warrantyDdayHTML(m.bsiEnd);
-  var extHTML = extW.html, extCls = extW.unknown ? ' class="warr-unknown"' : '';
-  if (extW.unknown && m.extendedWarranty && m.extendedWarranty.joined){
-    extHTML = esc(m.extendedWarranty.joined) + ' 가입 <small>(' + esc(m.extendedWarranty.estimate) + ')</small>';
-    extCls = ' class="warr-est"';
-  }
-  var bsiHTML = bsiW.html, bsiCls = bsiW.unknown ? ' class="warr-unknown"' : '';
-  if (m.bsiNote){
-    bsiHTML = esc(m.bsiNote) + ' · ' + esc(m.bsiExpiry) + ' <small>(' + bsiEstimateHTML(m) + ' · ' + esc(m.bsiExpiryNote) + ')</small> <small class="cond">' + esc(m.bsiCondition) + '</small>';
-    bsiCls = ' class="warr-est"';
-  }
-  var nextD = parseDate(m.nextInspection);
-  var nextBar = '';
-  if (nextD){
-    var nextDays = daysBetween(todayMidnight(), nextD);
-    nextBar = '<div class="m-next">' + icon('wrench') + '<span class="m-next-lbl">다음 점검 예정</span>' +
-      '<b>' + dotDate(m.nextInspection) + '</b>' +
-      '<em class="m-next-dday' + (nextDays < 0 ? ' past' : '') + '">' + (nextDays < 0 ? 'D+' + (-nextDays) + '일 지남' : 'D-' + nextDays + '일') + '</em></div>';
-  }
+  if (!end) return { val:'만료일 미확인', bad:false };
+  var dLeft = daysBetween(todayMidnight(), end);
+  return {
+    val: dotDate(m.basicWarrantyEnd) + (dLeft < 0 ? ' 만료 D+' + (-dLeft) + '일' : ' · D-' + dLeft + '일'),
+    bad: dLeft < 0, days: dLeft
+  };
+}
+function masterHeroHTML(m){
+  var next = ddayShort(m.nextInspection);
+  var bsi = ddayShort(m.bsiEstimateEnd);
+  var activeN = m.issues.filter(function(i){ return !i.resolved; }).length;
+  var resolvedN = m.issues.length - activeN;
+  return '<div class="m-hero">' +
+    '<div class="mh-grid">' +
+      '<button class="mh-cell' + (next && next.past ? ' is-warn' : ' is-accent') + '" type="button" data-action="master-sub" data-sub="prep" aria-label="1/16 점검 준비 보기">' +
+        '<span class="mh-label">1/16 점검</span>' +
+        '<strong class="mh-val">' + (next ? next.text : '–') + '</strong>' +
+        '<span class="mh-sub">' + (m.nextInspection ? dotDate(m.nextInspection) : '일정 미정') + '</span>' +
+      '</button>' +
+      '<button class="mh-cell' + (bsi && bsi.past ? ' is-warn' : '') + '" type="button" data-action="master-sub" data-sub="warranty" aria-label="BSI 상세 보기">' +
+        '<span class="mh-label">BSI</span>' +
+        '<strong class="mh-val">' + (bsi ? '<em>약</em>' + bsi.text : '–') + '</strong>' +
+        '<span class="mh-sub">' + (m.bsiEstimateEnd ? shortDotDate(m.bsiEstimateEnd) + ' 추정' : esc(m.bsiExpiry || '미확인')) + '</span>' +
+      '</button>' +
+      '<button class="mh-cell" type="button" data-action="master-sub" data-sub="warranty" aria-label="연장보증 상세 보기">' +
+        '<span class="mh-label">연장보증</span>' +
+        '<strong class="mh-val">' + extWarrantyShort(m) + '</strong>' +
+        '<span class="mh-sub">2년 추정</span>' +
+      '</button>' +
+    '</div>' +
+    '<p class="mh-meta"><b>' + esc(m.model) + '</b> · ' + fmt(m.mileage) + ' km (' + shortDotDate(m.mileageUpdatedAt) + ') · 진행 ' + activeN + ' · 해결 ' + resolvedN + '</p>' +
+  '</div>';
+}
+function masterInfoHTML(m){
   return '<div class="m-info">' +
     '<div class="m-info-top"><div><div class="m-info-name">' + esc(m.model) + '</div>' +
-      '<div class="m-info-sub">' + esc(m.year) + ' · ' + esc(m.maker) + ' · ' + esc(m.fuel) + '</div></div>' + warrBadge + '</div>' +
-    nextBar +
+      '<div class="m-info-sub">' + esc(m.year) + ' · ' + esc(m.maker) + ' · ' + esc(m.fuel) + '</div></div></div>' +
     '<div class="kv-list">' +
       '<div class="kv"><span>엔진</span><b>' + esc(m.engine) + '</b></div>' +
       '<div class="kv"><span>변속기 · 구동</span><b>' + esc(m.transmission) + ' · ' + esc(m.drive) + '</b></div>' +
-      '<div class="kv"><span>기본 보증 만료일</span><b>' + warrVal + '</b></div>' +
-      '<div class="kv"><span>연장보증(2년)</span><b' + extCls + '>' + extHTML + '</b></div>' +
-      '<div class="kv"><span>BSI</span><b' + bsiCls + '>' + bsiHTML + '</b></div>' +
       '<div class="kv"><span>최신 확인 주행거리</span><b>' + fmt(m.mileage) + ' km · ' + shortDotDate(m.mileageUpdatedAt) + '</b></div>' +
       '<div class="kv"><span>공식 서비스 이력</span><b>' + esc(m.servicePeriod) + '</b></div>' +
     '</div>' +
@@ -1764,6 +1880,64 @@ function masterInfoHTML(m){
       m.mileageHistory.map(function(h){ return '<div class="m-hist-row"><span>' + esc(h.date) + '</span><b>' + esc(h.km) + '</b></div>'; }).join('') +
     '</div>' +
   '</div>';
+}
+function warrantySummaryHTML(m){
+  var bw = basicWarrantyInfo(m);
+  var bsi = ddayShort(m.bsiEstimateEnd);
+  var ew = m.extendedWarranty || {};
+  return '<div class="w-sum">' +
+    '<div class="w-sum-item">' +
+      '<div class="ws-head"><span class="ws-k">기본 보증' + (bw.bad ? '<em class="bad">기본 보증 만료</em>' : '<em class="good">유효</em>') + '</span>' +
+      '<b class="ws-v' + (bw.bad ? ' bad' : '') + '">' + esc(bw.val) + '</b></div>' +
+    '</div>' +
+    '<div class="w-sum-item">' +
+      '<div class="ws-head"><span class="ws-k">연장보증<em class="good">' + esc(ew.product || '안심보증 3.0') + '</em></span>' +
+      '<b class="ws-v">' + esc(ew.plans || '') + '</b></div>' +
+      '<div class="ws-note">' + esc(ew.joined || '') + ' 가입 · ' + extWarrantyShort(m) + ' 만료 추정 (2년 기준)</div>' +
+    '</div>' +
+    '<div class="w-sum-item">' +
+      '<div class="ws-head"><span class="ws-k">BSI 1년 추가 연장</span>' +
+      '<b class="ws-v est">' + (bsi ? '<small>약</small>' + bsi.text : '–') + '</b></div>' +
+      '<div class="ws-note">' + esc(m.bsiExpiry || '') + ' · ' + (m.bsiEstimateEnd ? dotDate(m.bsiEstimateEnd) + ' 추정' : '일자 미확인') + ' · 브레이크 패드 경고등 점등 시 무상 교체</div>' +
+    '</div>' +
+  '</div>';
+}
+function prepPanelHTML(v, m){
+  var activeIssues = m.issues.filter(function(i){ return !i.resolved; });
+  var resolvedCount = m.issues.length - activeIssues.length;
+  var rows = activeIssues.map(function(iss){
+    var brief = String(iss.tagline || '').split(' · ')[0];
+    return '<button class="prep-issue" type="button" data-action="issue-jump" data-issue="' + esc(iss.id) + '">' +
+      '<span class="pi-ic">' + icon(iss.icon) + '</span>' +
+      '<span class="pi-main"><span class="pi-title">' + esc(iss.title) + '</span><span class="pi-brief">' + esc(brief) + '</span></span>' +
+      '<span class="unk">미확인 ' + iss.unknown.length + '</span>' +
+      '<span class="acc-chev">' + icon('chevDown') + '</span>' +
+    '</button>';
+  }).join('');
+  return checklistAccHTML(v, m, 'visit') +
+    '<div class="section-head"><h2>지금 진행 중인 이슈 ' + activeIssues.length + '건</h2>' +
+      (resolvedCount ? '<span class="m-count"><span class="done-num">해결 ' + resolvedCount + '건</span></span>' : '') + '</div>' +
+    '<div class="prep-issues">' + rows + '</div>' +
+    '<p class="list-note">이슈를 누르면 이슈 탭에서 해당 내용을 펼쳐 보여 드려요.</p>';
+}
+function issuesPanelHTML(m){
+  var sortedIssues = m.issues.slice().sort(function(a, b){ return (a.resolved ? 1 : 0) - (b.resolved ? 1 : 0); });
+  var activeIssueCount = m.issues.filter(function(iss){ return !iss.resolved; }).length;
+  var resolvedIssueCount = m.issues.length - activeIssueCount;
+  return '<div class="section-head"><h2>반복 하자 · 주요 이슈</h2>' +
+      '<span class="m-count">진행/관찰 ' + activeIssueCount + '건 · <span class="done-num">해결 ' + resolvedIssueCount + '건</span></span></div>' +
+    sortedIssues.map(function(iss){ return issueAccHTML(m, iss); }).join('') +
+    '<p class="list-note">이슈 카드를 누르면 확인된 내용·보증 매칭·중점 확인·타임라인·미확인이 열려요.</p>';
+}
+function warrantyPanelHTML(m){
+  return warrantySummaryHTML(m) + warrantyAccHTML(m) + accountAccHTML(m);
+}
+function historyPanelHTML(v, m){
+  return masterInfoHTML(m) +
+    '<div class="section-head"><h2>추가 정비 이력</h2><span class="m-count">요약본 ' + m.timeline.length + '건</span></div>' +
+    timelineAccHTML(m) + partsAccHTML(m) +
+    '<div class="section-head"><h2>체크리스트</h2><span class="m-count" id="masterCheckSummary"></span></div>' +
+    MASTER_SUMMARY_GROUPS.map(function(g){ return checklistAccHTML(v, m, g); }).join('');
 }
 function issueAccHTML(m, issue){
   var body = '';
@@ -1809,10 +1983,10 @@ function warrantyAccHTML(m){
     '<div class="acc-sec"><h4>안심보증 3.0 가입 상태 <em class="need-chip">일부 확인 필요</em></h4>' +
       '<div class="warr-box">' +
         '<div class="warr-row"><span>가입 시기</span><b>' + esc(ew.joined || '') + ' 가입</b></div>' +
-        '<div class="warr-row"><span>안내지 메모</span><b>' + esc(ew.memo || '') + '</b></div>' +
-        '<div class="warr-row"><span>만료 추정</span><b class="est">' + esc(ew.estimate || '') + '</b></div>' +
         '<div class="warr-row"><span>플랜 · 가격 안내</span><b>' + esc(ew.plans || '') + '</b></div>' +
         '<div class="warr-sub">' + esc(ew.planNote || '') + '</div>' +
+        '<div class="warr-row"><span>만료 추정</span><b class="est">' + esc(ew.estimate || '') + '</b></div>' +
+        '<div class="warr-row"><span>안내지 메모</span><b>' + esc(ew.memo || '') + '</b></div>' +
         '<div class="warr-row"><span>가입 가능 기준</span><b>' + esc(ew.eligibility || '') + '</b></div>' +
         '<div class="warr-sub">' + esc(ew.eligibilityNote || '') + '</div>' +
       '</div>' +
@@ -1911,26 +2085,25 @@ function renderMaster(){
   var body = $('#masterBody');
   if (!body) return;
   if (!m) {
+    var emptyHero = $('#masterHero');
+    if (emptyHero) emptyHero.innerHTML = '';
     body.innerHTML = '<div class="empty-card" style="margin-top:4px"><b>이 차량에는 통합 마스터 요약이 없어요</b>BMW X7 xDrive40i 기본 차량에만 1·2차 통합 마스터 정보(이슈·보증·계정·타임라인·체크리스트)가 들어 있어요. 차량을 BMW X7로 바꾸면 볼 수 있어요.</div>';
     return;
   }
   ensureMasterState(v);
-  var sortedIssues = m.issues.slice().sort(function(a, b){ return (a.resolved ? 1 : 0) - (b.resolved ? 1 : 0); });
-  var activeIssueCount = m.issues.filter(function(iss){ return !iss.resolved; }).length;
-  var resolvedIssueCount = m.issues.length - activeIssueCount;
+  var hero = $('#masterHero');
+  if (hero) hero.innerHTML = masterHeroHTML(m);
   body.innerHTML =
-    masterInfoHTML(m) +
-    '<div class="section-head"><h2>반복 하자 · 주요 이슈</h2><span class="m-count">진행/관찰 ' + activeIssueCount + '건 · <span class="done-num">해결 ' + resolvedIssueCount + '건</span></span></div>' +
-    sortedIssues.map(function(iss){ return issueAccHTML(m, iss); }).join('') +
-    '<div class="section-head"><h2>다음 점검 준비</h2><span class="m-count">2027.01.16</span></div>' +
-    checklistAccHTML(v, m, 'visit') +
-    '<div class="section-head"><h2>보증 · 계정</h2></div>' +
-    warrantyAccHTML(m) + accountAccHTML(m) +
-    '<div class="section-head"><h2>추가 정비 타임라인</h2><span class="m-count">요약본 ' + m.timeline.length + '건</span></div>' +
-    timelineAccHTML(m) + partsAccHTML(m) +
-    '<div class="section-head"><h2>체크리스트</h2><span class="m-count" id="masterCheckSummary"></span></div>' +
-    MASTER_SUMMARY_GROUPS.map(function(g){ return checklistAccHTML(v, m, g); }).join('') +
-    '<p class="list-note">이슈·보증 요약은 어드바이저 상담용 참고 자료예요. 체크박스와 메모는 이 기기에 저장되고, 미확인 항목은 원본 서류로 확인한 뒤 체크해 주세요.</p>';
+    '<div class="m-seg" role="tablist" aria-label="이슈·보증 서브탭">' +
+      MASTER_SUBS.map(function(s){
+        return '<button class="m-seg-btn" type="button" role="tab" data-action="master-sub" data-sub="' + s + '">' + MASTER_SUB_LABEL[s] + '</button>';
+      }).join('') +
+    '</div>' +
+    '<div class="m-panel" data-sub="prep" role="tabpanel" aria-label="점검준비">' + prepPanelHTML(v, m) + '</div>' +
+    '<div class="m-panel" data-sub="issues" role="tabpanel" aria-label="이슈">' + issuesPanelHTML(m) + '</div>' +
+    '<div class="m-panel" data-sub="warranty" role="tabpanel" aria-label="보증·계정">' + warrantyPanelHTML(m) + '</div>' +
+    '<div class="m-panel" data-sub="history" role="tabpanel" aria-label="전체이력">' + historyPanelHTML(v, m) + '</div>';
+  applyMasterSub();
   updateMasterCheckSummary();
 }
 
@@ -2494,6 +2667,8 @@ document.addEventListener('click', function(e){
     t.setAttribute('aria-expanded', open ? 'true' : 'false');
     return;
   }
+  if (action === 'master-sub') { setMasterSub(t.dataset.sub, true); return; }
+  if (action === 'issue-jump') { jumpToIssue(t.dataset.issue); return; }
   if (action === 'acc-toggle') {
     el = t.closest('.acc-card');
     if (!el) return;
