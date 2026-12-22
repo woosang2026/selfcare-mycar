@@ -650,6 +650,28 @@ body.sheet-open{overflow:hidden}
 .note-wrap textarea{width:100%;min-height:58px;background:rgba(7,12,23,.7);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:inherit;font-size:13px;letter-spacing:-0.01em;padding:9px 11px;outline:none;resize:none;line-height:1.5}
 .note-wrap textarea::placeholder{color:var(--faint)}
 .note-wrap textarea:focus{border-color:rgba(56,189,248,.55);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+/* ── 1/16(토) 어드바이저 질문 치트시트 ─────────────── */
+.cs-group{margin-top:12px}
+.cs-group:first-child{margin-top:2px}
+.cs-ghead{display:flex;align-items:center;gap:6px;margin:0 1px 6px}
+.cs-gnum{width:18px;height:18px;border-radius:6px;background:rgba(56,189,248,.14);color:var(--accent);font-size:10.5px;font-weight:800;display:grid;place-items:center;flex:none;font-variant-numeric:tabular-nums}
+.cs-gtitle{font-size:12px;font-weight:800;color:var(--text);letter-spacing:-.01em;line-height:1.3;min-width:0}
+.cs-gbadge{margin-left:auto;flex:none;font-size:9px;font-weight:800;letter-spacing:-.01em;line-height:1.1;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.cs-gbadge.urgent{color:#fcd34d;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.3)}
+.cs-gbadge.doc{color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25)}
+.cs-gbadge.light{color:var(--muted);background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.cs-row{margin-top:6px;padding:9px 9px 9px 10px}
+.cs-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.cs-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.cs-label{font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:-.01em;line-height:1.3}
+.cs-point{font-size:9.5px;font-weight:700;color:#fcd34d;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.22);padding:2px 6px;border-radius:999px;white-space:nowrap;line-height:1.2}
+.cs-quote{display:block;font-size:12px;line-height:1.55;color:var(--text-2);letter-spacing:-.01em;background:rgba(56,189,248,.055);border:1px solid rgba(56,189,248,.1);border-left:2px solid rgba(56,189,248,.42);border-radius:8px;padding:5px 8px;word-break:keep-all;overflow-wrap:anywhere}
+.acc-card[data-acc="check-visit"] .acc-tag{word-break:keep-all}
+.cs-row input:checked ~ .cs-main .cs-label{color:var(--muted)}
+.cs-row input:checked ~ .cs-main .cs-quote{opacity:.5}
+.cs-tip{display:flex;gap:7px;align-items:flex-start;margin-top:12px;background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.13);border-radius:12px;padding:9px 10px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.cs-tip .ic{width:15px;height:15px;color:var(--accent);flex:none;margin-top:1px}
+.cs-tip b{color:#7dd3fc;font-weight:800;margin-right:4px}
 .acc-card:not(.open) .acc-tag{display:none}
 
 /* ── Master clean layout (hero + 4 sub-tabs) ──────────────── */
@@ -1328,6 +1350,28 @@ const X7_MASTER = {
       '웰컴라이트: 제논·LED 램프 제외 예외 조항 확인 + 사이드미러 교체 이후 발생 이력 연결',
       '필수 확보: 안심보증 3.0 정확한 가입일·만료일·가입 주행거리, BSI 만료일/잔여 항목, 정비명세서 서면 기록'
     ] }
+  },
+  /* 1/16(토) 어드바이저 질문 치트시트 — 점검준비 서브탭 전용. 기존 checklist.visit(레거시)는 보존. */
+  visitCheatSheet:{
+    title:'1/16(토) 어드바이저 질문 치트시트',
+    tagline:'중요 → 상세 → 소소한 것 순 · 명세서에 숫자와 문구로 남기기',
+    tip:'끝나고 정비명세서 사진 1장만 남기면 앱의 미확인 항목과 D-day를 확정으로 정리할 수 있어요.',
+    groups:[
+      { title:'보증 · BSI 정확한 숫자', badge:'최우선!', badgeCls:'urgent', items:[
+        { id:'q1', label:'안심보증 3.0', note:'4만km 마감 기준 확정', quote:'정확한 시작일·종료일, 그리고 가입 당시 주행거리 몇 km였는지 보여 주세요.' },
+        { id:'q2', label:'BSI', quote:'정확한 만료일이랑, 패드 경고등 무상 교체 외에 남은 항목이 있는지 확인해 주세요.' }
+      ] },
+      { title:'돈 걸린 핵심 4가지', badge:'명세서에 문구 남기기!', badgeCls:'doc', items:[
+        { id:'q3', label:'브레이크', quote:'앞/뒤 패드 잔량(mm)·디스크 상태랑, 저속 쇳소리가 패드/디스크인지 캘리퍼 결함인지 적어 주세요. 경고등 전이면 언제쯤 뜰지도요.' },
+        { id:'q4', label:'엔진오일', quote:'오늘 주행거리랑 보충량(ml) 적어 주시고, 헤드/블록 가스켓·오일펌프·PCV·터보차저 누유 같이 봐 주세요.' },
+        { id:'q5', label:'하체 소음', quote:"'가벼운 이음'으로 넘기지 말고 에어 서스펜션·볼조인트·허브·차축 유격/누유 있는지 봐 주세요." },
+        { id:'q6', label:'웰컴라이트', quote:'안심보증 3.0에 제논·LED램프는 제외 예외라는데 보장되는지, 예전 사이드미러 교체 이후 문제랑 연관 있는지 확인해 주세요.' }
+      ] },
+      { title:'가볍게 같이 물어볼 것', badge:'소소한 확인', badgeCls:'light', items:[
+        { id:'q7', label:'출고·가입일', quote:'전산에 최초 출고일·등록일, ConnectedDrive/My BMW 가입일도 확인되나요?' },
+        { id:'q8', label:'사이드미러', quote:'지금은 괜찮은데, 예전에 여러 번 입고했으니 혹시 재발 시 보증 기준만 확인해 두고 싶어요.' }
+      ] }
+    ]
   }
 };
 function masterFor(v){ return v && v.id === MASTER_VEHICLE_ID ? X7_MASTER : null; }
@@ -1914,7 +1958,7 @@ function prepPanelHTML(v, m){
       '<span class="acc-chev">' + icon('chevDown') + '</span>' +
     '</button>';
   }).join('');
-  return checklistAccHTML(v, m, 'visit') +
+  return visitCheatSheetAccHTML(v, m) +
     '<div class="section-head"><h2>지금 진행 중인 이슈 ' + activeIssues.length + '건</h2>' +
       (resolvedCount ? '<span class="m-count"><span class="done-num">해결 ' + resolvedCount + '건</span></span>' : '') + '</div>' +
     '<div class="prep-issues">' + rows + '</div>' +
@@ -2045,6 +2089,46 @@ function partsAccHTML(m){
     right:'<span class="unk">미확인</span>'
   }, body);
 }
+function visitCheatItemIds(m){
+  var ids = [];
+  (((m.visitCheatSheet || {}).groups) || []).forEach(function(g){
+    g.items.forEach(function(it){ ids.push(it.id); });
+  });
+  return ids;
+}
+function visitCheatSheetAccHTML(v, m){
+  var cs = m.visitCheatSheet;
+  var ms = ensureMasterState(v);
+  var checks = ms.checks.visit || {};
+  var ids = visitCheatItemIds(m);
+  var done = ids.filter(function(id){ return !!checks[id]; }).length;
+  var body = cs.groups.map(function(g, gi){
+    var rows = g.items.map(function(it){
+      return '<label class="check-row cs-row">' +
+        '<input type="checkbox" data-check="visit" data-cid="' + esc(it.id) + '"' + (checks[it.id] ? ' checked' : '') + '>' +
+        '<span class="check-box">' + icon('check') + '</span>' +
+        '<span class="cs-main">' +
+          '<span class="cs-top"><span class="cs-label">' + esc(it.label) + '</span>' +
+            (it.note ? '<span class="cs-point">' + esc(it.note) + '</span>' : '') +
+          '</span>' +
+          '<span class="cs-quote">"' + esc(it.quote) + '"</span>' +
+        '</span>' +
+      '</label>';
+    }).join('');
+    return '<div class="cs-group">' +
+      '<div class="cs-ghead">' +
+        '<span class="cs-gnum">' + (gi+1) + '</span>' +
+        '<span class="cs-gtitle">' + esc(g.title) + '</span>' +
+        (g.badge ? '<span class="cs-gbadge ' + esc(g.badgeCls || '') + '">' + esc(g.badge) + '</span>' : '') +
+      '</div>' +
+      '<div class="cs-list">' + rows + '</div>' +
+    '</div>';
+  }).join('') +
+  '<div class="cs-tip">' + icon('bulb') + '<span><b>한 줄 팁</b>' + esc(cs.tip) + '</span></div>' +
+  '<div class="note-wrap"><label for="masterNote-visit">메모</label><textarea id="masterNote-visit" data-note="visit" rows="2" placeholder="확인한 내용이나 메모를 적어 두세요">' + esc(ms.notes.visit || '') + '</textarea></div>';
+  var right = '<span class="acc-prog" data-prog="visit">' + done + '/' + ids.length + '</span>';
+  return accCard('check-visit', { icon:'check', title:cs.title, tagline:cs.tagline, right:right }, body);
+}
 function checklistAccHTML(v, m, group){
   var def = m.checklist[group];
   var ms = ensureMasterState(v);
@@ -2075,9 +2159,11 @@ function updateCheckGroupProgress(group){
   var el = document.querySelector('[data-prog="' + group + '"]');
   var v = activeVehicle(), m = masterFor(v);
   if (!el || !m) return;
-  var ms = ensureMasterState(v), items = m.checklist[group].items, done = 0;
-  items.forEach(function(_, i){ if (ms.checks[group]['i' + (i+1)]) done++; });
-  el.textContent = done + '/' + items.length;
+  var ms = ensureMasterState(v), done = 0, ids;
+  if (group === 'visit') ids = visitCheatItemIds(m);
+  else ids = m.checklist[group].items.map(function(_, i){ return 'i' + (i+1); });
+  ids.forEach(function(id){ if (ms.checks[group][id]) done++; });
+  el.textContent = done + '/' + ids.length;
 }
 function renderMaster(){
   var v = activeVehicle();
