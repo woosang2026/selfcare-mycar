@@ -533,6 +533,36 @@ body.sheet-open{overflow:hidden}
 .m-warr{flex:none;font-size:9.5px;font-weight:800;letter-spacing:-0.01em;padding:3px 7px;border-radius:999px;white-space:nowrap;margin-top:2px}
 .m-warr.expired{color:#fda4af;background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.24)}
 .m-warr.active{color:#7dd3fc;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.22)}
+.kv b.warr-unknown{color:#fcd34d;font-weight:700}
+.kv b.warr-unknown small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);margin-top:2px;letter-spacing:-0.01em}
+.kv b.warr-est{color:#7dd3fc;font-weight:700}
+.kv b.warr-est small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);margin-top:2px;letter-spacing:-0.01em}
+.warr-box{background:rgba(7,12,23,.45);border:1px solid var(--line);border-radius:13px;padding:9px 10px;display:flex;flex-direction:column;gap:7px}
+.warr-row{display:flex;flex-direction:column;gap:2px;font-size:11.5px;line-height:1.5}
+.warr-row span{font-size:10px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.warr-row b{font-weight:600;color:var(--text-2);letter-spacing:-0.01em;overflow-wrap:anywhere}
+.warr-row b.est{color:#7dd3fc}
+.warr-sub{font-size:10.5px;line-height:1.55;color:var(--muted);padding-top:1px}
+.cov-group{margin-top:7px}
+.cov-group:first-child{margin-top:0}
+.cov-group h5{margin:0 0 5px;font-size:10.5px;font-weight:800;color:var(--text-2);letter-spacing:.02em}
+.cov-chip{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--text-2);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:5px 7px;line-height:1.3;max-width:100%}
+.cov-chip b{color:#5eead4}
+.cov-chip.star{color:#99f6e4;background:rgba(45,212,191,.1);border-color:rgba(45,212,191,.3)}
+.excl-list li::before{background:#fbbf24}
+.excl-sub{margin:8px 0 5px;font-size:10px;font-weight:800;color:var(--amber);letter-spacing:.02em}
+.excl-chip{color:#fcd34d;background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2)}
+.acc-tip{display:flex;gap:7px;align-items:flex-start;margin-top:10px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.16);border-radius:12px;padding:9px 10px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.acc-tip .ic{width:15px;height:15px;color:var(--amber);flex:none;margin-top:1px}
+.acc-tip b{color:#fcd34d;font-weight:800;margin-right:2px}
+.m-count .done-num{color:#5eead4;font-weight:700}
+.m-next{position:relative;z-index:1;display:flex;align-items:center;gap:6px;margin-top:10px;padding:8px 10px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);border-radius:12px;font-size:11.5px;line-height:1.3}
+.m-next .ic{width:14px;height:14px;color:var(--accent);flex:none}
+.m-next-lbl{color:var(--muted);font-weight:600}
+.m-next b{color:var(--text);font-weight:800;font-variant-numeric:tabular-nums;margin-left:auto}
+.m-next-dday{font-style:normal;font-size:10px;font-weight:800;color:#04202e;background:var(--accent);padding:2px 6px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.m-next-dday.past{color:#fff1f2;background:rgba(251,113,133,.28);border:1px solid rgba(251,113,133,.35)}
+.kv b.warr-est small.cond{color:#fcd34d}
 .kv-list{position:relative;z-index:1;margin-top:11px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .kv{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;line-height:1.45}
 .kv span{color:var(--muted);flex:none}
@@ -544,6 +574,16 @@ body.sheet-open{overflow:hidden}
 .m-hist-row:first-of-type{border-top:0}
 .m-hist-row b{color:var(--text);font-weight:700}
 .m-count{font-size:10px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.05);padding:3px 7px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.m-resolved{flex:none;display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.1;color:#5eead4;background:rgba(45,212,191,.14);border:1px solid rgba(45,212,191,.32);padding:3px 7px;border-radius:999px;white-space:nowrap}
+.acc-card.is-resolved{border-color:rgba(45,212,191,.22)}
+.acc-card.is-resolved .acc-ic{background:rgba(45,212,191,.12);color:#5eead4}
+.acc-card.is-resolved .acc-tag{color:#99f6e4}
+.acc-card.is-resolved.open{border-color:rgba(45,212,191,.4)}
+.acc-card.is-resolved.open .acc-chev{color:#5eead4}
+.resolved-note{background:rgba(45,212,191,.07);border-color:rgba(45,212,191,.18);color:var(--muted)}
+.resolved-note .ic{color:#5eead4}
+.resolved-note b{color:#ccfbf1}
+.acc-sec h4 .past-chip{color:#99f6e4;background:rgba(45,212,191,.1);border-color:rgba(45,212,191,.24)}
 
 .unk{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;letter-spacing:-0.01em;line-height:1.1;color:#fcd34d;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.26);padding:2px 6px;border-radius:999px;white-space:nowrap;flex:none}
 .sum-badge{display:inline-flex;align-items:center;font-size:9px;font-weight:700;letter-spacing:-0.01em;line-height:1.1;color:#9fc4dc;background:rgba(148,163,184,.13);border:1px solid rgba(148,163,184,.2);padding:2px 6px;border-radius:999px;white-space:nowrap}
@@ -1045,7 +1085,8 @@ const STATE_LABEL = { ok:'정상', soon:'교체 임박', critical:'교체 시기
 
 /* ────────────────────────────── BMW X7 통합 마스터 (1·2차 요약본) ────────────────────────────── */
 const MASTER_VEHICLE_ID = 'veh-bmw-x7';
-const MASTER_CHECK_GROUPS = ['manage','docs','account'];
+const MASTER_CHECK_GROUPS = ['manage','docs','account','visit'];
+const MASTER_SUMMARY_GROUPS = ['manage','docs','account'];
 function defaultMasterState(){ return { checks:{ manage:{}, docs:{}, account:{} }, notes:{ manage:'', docs:'', account:'' } }; }
 function ensureMasterState(v){
   if (!v.master || typeof v.master !== 'object') v.master = defaultMasterState();
@@ -1066,6 +1107,52 @@ const X7_MASTER = {
   drive:'xDrive AWD',
   fuel:'가솔린',
   basicWarrantyEnd:'2026-03-21',
+  extendedWarrantyEnd:null,
+  bsiEnd:null,
+  nextInspection:'2027-01-16',
+  bsiNote:'1년 추가 연장',
+  bsiExpiry:'2027.03 만료 예정',
+  bsiExpiryNote:'정확한 일자 1/16 점검 시 확인',
+  bsiEstimateEnd:'2027-03-21',
+  bsiCondition:'조건: 브레이크 패드 경고등 점등 시 무상 교체',
+  extendedWarranty:{
+    product:'BMW 안심보증 3.0',
+    joined:'2026.03',
+    memo:"'26년 3월 22일 전까지 구매필요 · 기본 보증 만료 2026.03.21 직전 가입",
+    estimate:'2년 기준 약 2028.03 만료 추정 · 정확한 종료일 확인 시 정밀 D-day 반영',
+    plans:'2년 / 4만km · 390만원 (확정)',
+    planNote:'안내지 손글씨: 1년 / 2만km 210만원 · 2년 / 4만km 390만원 — 2년 플랜 확정, 정확한 가입 금액 확인 필요',
+    eligibility:'신차 출고 1년이 지난 차량부터 · 등록일 기준 7년 / 15만km 이내 차량(보증이 끝난 차량 포함)',
+    eligibilityNote:'보증이 끝난 차량은 가입 전 추가 점검이 필요해요. 점검 시 특이사항이 없으면 가입 가능, 특이사항이 확인되면 수리 후 가입할 수 있어요. 외부업체 사고수리·일반수리 작업이 확인되면 가입 불가.'
+  },
+  warrantyCoverage:[
+    { area:'엔진', items:[
+      { text:'엔진 전장품 일체' }, { text:'냉각장치(라디에이터)' }, { text:'엔진 마운트', star:true },
+      { text:'실린더 헤드와 기계적 구성부품' }, { text:'실린더 헤드·블록 가스켓 세트', star:true },
+      { text:'흡·배기 매니폴드', star:true }, { text:'플라이 휠' }, { text:'바노스' }, { text:'오일펌프·워터 펌프', star:true }
+    ] },
+    { area:'변속기', items:[
+      { text:'수동·자동 변속기' }, { text:'가스켓·씰' }, { text:'파워 일렉트로닉 박스(하이브리드)' },
+      { text:'클러치 관련(정상 마모 제외)' }, { text:'변속기 조작 장치·브래킷·마운트' },
+      { text:'트랜스퍼 케이스' }, { text:'차동 기어(누유 손상 제외)' }
+    ] },
+    { area:'현가 · 제동 · 조향', items:[
+      { text:'휠 허브·너클·킹핀·베어링·볼 조인트' }, { text:'에어 서스펜션 장치', star:true },
+      { text:'앞/뒤 차축 관련 부품' }, { text:'허브 베어링' }, { text:'제동 장치 부품 일체 (※ BEV 고전압 배터리 제외)' }
+    ] }
+  ],
+  warrantyExclusions:{
+    general:[
+      '비순정 부품·무단 개조·외적 영향(사고/남용/자연재해)·자체 과실',
+      '보증 수리와 무관한 테스트/보정 · 가벼운 이음 및 진동 · 청소 작업',
+      '노후화·자연적 마모로 인한 손상'
+    ],
+    consumables:[
+      '와이퍼 블레이드', '브레이크 패드·디스크', '스파크·글로우 플러그·노즐', '드라이브 벨트',
+      '모든 필터·유체·오일·그리스', '클러치 플레이트', '타이어', '배터리(12V·48V 포함)',
+      '냉매', '모든 전구(제논 및 LED램프 제외)'
+    ]
+  },
   mileage:65407,
   mileageUpdatedAt:'2026-10-11',
   mileageHistory:[
@@ -1079,7 +1166,9 @@ const X7_MASTER = {
       id:'issue-mirror',
       title:'우측 사이드미러 반복 하자',
       icon:'mirror',
-      tagline:'사고 후 OEM 신품 교체 · 방문 4~5회 · 3개월+ 입고·수리',
+      resolved:true,
+      resolvedDate:'2026.12.22',
+      tagline:'현재 이상 없음 (2026.12.22 확인) · 해결 전 사고 후 OEM 신품 교체 · 방문 4~5회 · 3개월+ 입고·수리',
       findings:[
         '사고 이후 OEM 신품으로 교체',
         '서비스센터 약 4~5회 방문, 3개월 이상 입고·수리 진행',
@@ -1095,6 +1184,7 @@ const X7_MASTER = {
       title:'웰컴라이트 불량',
       icon:'bulb',
       tagline:'우측 사이드미러 교체 이후 발생 · 부품 교체 + 포맷·재설치',
+      warrantyTip:'전구는 제외 소모품이지만 안내지상 제논·LED램프는 제외 항목에서 예외예요. LED 적용·보장 여부는 센터 확인 필요.',
       findings:[
         '우측 사이드미러 교체 이후 관련 증상 발생 (연관성 확인 필요)',
         '부품 교체 및 포맷·재설치 작업 이력 있음'
@@ -1108,6 +1198,7 @@ const X7_MASTER = {
       title:'엔진오일 소모',
       icon:'oil',
       tagline:'주기적 감소 제기 · 점검·보충 2회 + 소모량 점검 1회',
+      warrantyTip:'오일 자체는 제외 소모품이지만, 헤드/블록 가스켓·오일펌프·엔진 결함 원인 입증 시 보장 대상.',
       findings:[
         '주기적으로 엔진오일 감소 제기',
         '속초 장거리 주행 후 감소 경험 · 부산 주행 후 감소 미관찰',
@@ -1122,6 +1213,7 @@ const X7_MASTER = {
       title:'하체 및 조향 소음',
       icon:'tire',
       tagline:'주행 중 및 조향 시 하체 소음 제기',
+      warrantyTip:'"가벼운 이음"은 제외되나 에어 서스펜션·허브·너클·볼조인트·차축 결함이면 보장 대상.',
       findings:['주행 중 및 조향 시 하체 소음 제기'],
       checkpoints:['서스펜션 및 부싱','링크 및 암 계통','스테빌라이저 관련 부품','하체 체결 상태','주행 속도 및 노면 상태에 따른 소음 발생 여부'],
       timeline:[],
@@ -1132,6 +1224,7 @@ const X7_MASTER = {
       title:'브레이크 소음',
       icon:'brake',
       tagline:'저속 제동 시 쇳소리 · 뒤 패드 → 앞 패드 순 교체 이력',
+      warrantyTip:'브레이크 패드·디스크는 제외 소모품이지만, 캘리퍼 등 제동 장치 결함이면 보장 대상. BSI 1년 추가 연장 — 브레이크 패드 경고등 점등 시 무상 교체 조건.',
       findings:['저속 제동 시 쇳소리 제기','앞뒤 패드 교체 이력 — 뒤 패드가 앞보다 먼저 교체, 앞 패드는 약 40,000 km 시점'],
       checkpoints:['패드 잔량','디스크 마모 및 표면 상태','패드-디스크 간 마찰','캘리퍼 및 관련 부품 상태'],
       timeline:[],
@@ -1143,14 +1236,8 @@ const X7_MASTER = {
     { date:'2025.12.20', text:'BMW 연장보증 검토', sub:'한독모터스 BMW 안심보증 3.0 · 검토 기간 2년' },
     { date:'2026.11.06', text:'연장보증 관련 재논의' }
   ],
-  warrantyUnknown:['실제 가입일 · 가입 완료 여부','보증 시작일·종료일','보장 범위 및 면책 조건'],
+  warrantyUnknown:['정확한 가입일 · 가입 완료일','정확한 보증 종료일','가입 시점 주행거리','BSI 정확한 만료 일자(1/16 점검 시 확인)','보장 범위 및 면책 조건'],
   accountUnknown:['BMW ConnectedDrive 최초 가입일','My BMW 앱 최초 등록일','차량 최초 계정 연동일','차량 최초 출고일','최초 소유 및 등록 시점'],
-  insurance:{
-    company:'삼성화재',
-    events:[{ date:'2026.01.26', text:'연령한정 특약 변경 관련 상담', sub:'기존 만 35세 이상 → 변경 예정 만 43세 이상 · 변경 예정일 2026.02.02' }],
-    unknown:['실제 연령한정 특약 변경 완료 여부','연간 보험료','자차 가입 여부','자기부담금','대물배상 한도','사고 할증 여부','보험 갱신일'],
-    accidentUnknown:['최초 사고 발생일','사고 장소','사고 상황','상대방/본인 과실 여부','사고 접수번호','보험 처리 금액','사고 이력에 따른 차량 가치 하락 여부']
-  },
   timeline:[
     { id:'t-2024-06', date:'2024.06', text:'배터리·엔진오일·점화플러그·필터류·와이퍼·좌측 LED 헤드라이트 관련 작업' },
     { id:'t-2025-02', date:'2025.02', text:'운전석 배선·퓨즈박스·BDC 전장 관련 작업' },
@@ -1164,13 +1251,20 @@ const X7_MASTER = {
   parts0808:['Windshield','Running board','Support','Bracket','Shaft','Mounting','Radar sensor','HSRNR','Camera','Brake pad','Oil','Sensor','Module','Lamp','Mirror'],
   checklist:{
     manage:{ title:'주요 관리 대상', tagline:'어드바이저 상담 전에 확인할 항목', items:[
-      '엔진오일 소모/누유','우측 사이드미러 반복 하자','웰컴라이트 불량','BDC 및 전장계통 정비 이력','하체 소음','저속 제동 소음','연료탱크 환기밸브 정비','브레이크 패드 및 디스크','BMW 연장보증 가입/보장 범위','삼성화재 보험 계약/사고 보상 이력'
+      '엔진오일 소모/누유','우측 사이드미러 반복 하자','웰컴라이트 불량','BDC 및 전장계통 정비 이력','하체 소음','저속 제동 소음','연료탱크 환기밸브 정비','브레이크 패드 및 디스크','BMW 연장보증 가입/보장 범위'
     ] },
     docs:{ title:'추가 확보 필요 자료', tagline:'원본으로 확보해야 할 자료', items:[
-      '정비 이력 11p 원본 상세','삼성화재 보험증권','사고 접수·보상 내역','사이드미러 수리 명세서','웰컴라이트 수리 명세서','한독모터스 BMW 안심보증 3.0 계약서','BSI 가입 내역','실제 보증 가입/종료일','최초 등록 정보'
+      '정비 이력 11p 원본 상세','사고 접수·보상 내역','사이드미러 수리 명세서','웰컴라이트 수리 명세서','한독모터스 BMW 안심보증 3.0 계약서','BSI 가입 내역','실제 보증 가입/종료일','최초 등록 정보'
     ] },
     account:{ title:'BMW 계정·출고 정보', tagline:'가입일 ≠ 최초 등록일 · 미확인 항목', items:[
       'BMW ConnectedDrive 최초 가입일','My BMW 앱 최초 등록일','차량 최초 계정 연동일','차량 최초 출고일','최초 소유 및 등록 시점'
+    ] },
+    visit:{ title:'1/16 점검 체크리스트 · 혜택 확인', tagline:'2027.01.16 점검 예정 · 어드바이저에게 함께 요청할 항목', items:[
+      '브레이크 패드 앞/뒤 잔량(mm)·센서 상태·디스크 상태 수치 기록 (경고등 시 BSI 무상) + 저속 쇳소리(패드/디스크 vs 캘리퍼) 구분 진단',
+      '엔진오일 소모: 현재 주행거리·보충량(ml) 기재 + 실린더 헤드/블록 가스켓(✓)·오일펌프(✓)·PCV·터보차저 누유/결함 점검 (안심보증 3.0 적용 여부)',
+      '하체 소음: "가벼운 이음"으로 넘기지 말고 에어 서스펜션(✓)·볼조인트·허브·너클·차축 유격 점검',
+      '웰컴라이트: 제논·LED 램프 제외 예외 조항 확인 + 사이드미러 교체 이후 발생 이력 연결',
+      '필수 확보: 안심보증 3.0 정확한 가입일·만료일·가입 주행거리, BSI 만료일/잔여 항목, 정비명세서 서면 기록'
     ] }
   }
 };
@@ -1585,7 +1679,7 @@ function renderManage(){
 }
 
 /* ────────────────────────────── Master (이슈·보증) rendering ────────────────────────────── */
-var masterOpen = { 'issue-mirror': true };
+var masterOpen = { 'issue-welcome': true };
 function unkBadge(){ return '<span class="unk">미확인</span>'; }
 function unkListHTML(items){
   return '<div class="unk-list">' + items.map(function(u){
@@ -1605,7 +1699,7 @@ function timelineHTML(items, opts){
 }
 function accCard(id, opts, bodyHTML){
   var open = !!masterOpen[id];
-  return '<div class="acc-card' + (open ? ' open' : '') + '" data-acc="' + esc(id) + '">' +
+  return '<div class="acc-card' + (open ? ' open' : '') + (opts.cls ? ' ' + opts.cls : '') + '" data-acc="' + esc(id) + '">' +
     '<button class="acc-head" type="button" data-action="acc-toggle" aria-expanded="' + (open ? 'true' : 'false') + '">' +
       '<span class="acc-ic">' + icon(opts.icon || 'info') + '</span>' +
       '<span class="acc-titles"><span class="acc-title">' + esc(opts.title) + '</span><span class="acc-tag">' + esc(opts.tagline || '') + '</span></span>' +
@@ -1614,6 +1708,18 @@ function accCard(id, opts, bodyHTML){
     '<div class="acc-body"><div class="acc-inner"><div class="acc-pad">' + bodyHTML + '</div></div></div>' +
   '</div>';
 }
+function warrantyDdayHTML(iso){
+  var end = parseDate(iso);
+  if (!end) return { html:'만료일 미확인 <small>(입력 시 D-day 자동 계산)</small>', unknown:true };
+  var dLeft = daysBetween(todayMidnight(), end);
+  return { html:dotDate(iso) + (dLeft < 0 ? ' <em>만료 D+' + (-dLeft) + '일</em>' : ' · D-' + dLeft + '일'), unknown:false };
+}
+function bsiEstimateHTML(m){
+  var d = m.bsiEstimateEnd ? parseDate(m.bsiEstimateEnd) : null;
+  if (!d) return '';
+  var left = daysBetween(todayMidnight(), d);
+  return dotDate(m.bsiEstimateEnd) + ' 추정 · ' + (left >= 0 ? '약 D-' + left + '일' : '약 D+' + (-left) + '일');
+}
 function masterInfoHTML(m){
   var end = parseDate(m.basicWarrantyEnd);
   var dLeft = end ? daysBetween(todayMidnight(), end) : 0;
@@ -1621,13 +1727,36 @@ function masterInfoHTML(m){
     ? '<span class="m-warr expired">기본 보증 만료</span>'
     : '<span class="m-warr active">기본 보증 D-' + dLeft + '</span>';
   var warrVal = dotDate(m.basicWarrantyEnd) + (dLeft < 0 ? ' <em>만료 D+' + (-dLeft) + '일</em>' : '');
+  var extW = warrantyDdayHTML(m.extendedWarrantyEnd);
+  var bsiW = warrantyDdayHTML(m.bsiEnd);
+  var extHTML = extW.html, extCls = extW.unknown ? ' class="warr-unknown"' : '';
+  if (extW.unknown && m.extendedWarranty && m.extendedWarranty.joined){
+    extHTML = esc(m.extendedWarranty.joined) + ' 가입 <small>(' + esc(m.extendedWarranty.estimate) + ')</small>';
+    extCls = ' class="warr-est"';
+  }
+  var bsiHTML = bsiW.html, bsiCls = bsiW.unknown ? ' class="warr-unknown"' : '';
+  if (m.bsiNote){
+    bsiHTML = esc(m.bsiNote) + ' · ' + esc(m.bsiExpiry) + ' <small>(' + bsiEstimateHTML(m) + ' · ' + esc(m.bsiExpiryNote) + ')</small> <small class="cond">' + esc(m.bsiCondition) + '</small>';
+    bsiCls = ' class="warr-est"';
+  }
+  var nextD = parseDate(m.nextInspection);
+  var nextBar = '';
+  if (nextD){
+    var nextDays = daysBetween(todayMidnight(), nextD);
+    nextBar = '<div class="m-next">' + icon('wrench') + '<span class="m-next-lbl">다음 점검 예정</span>' +
+      '<b>' + dotDate(m.nextInspection) + '</b>' +
+      '<em class="m-next-dday' + (nextDays < 0 ? ' past' : '') + '">' + (nextDays < 0 ? 'D+' + (-nextDays) + '일 지남' : 'D-' + nextDays + '일') + '</em></div>';
+  }
   return '<div class="m-info">' +
     '<div class="m-info-top"><div><div class="m-info-name">' + esc(m.model) + '</div>' +
       '<div class="m-info-sub">' + esc(m.year) + ' · ' + esc(m.maker) + ' · ' + esc(m.fuel) + '</div></div>' + warrBadge + '</div>' +
+    nextBar +
     '<div class="kv-list">' +
       '<div class="kv"><span>엔진</span><b>' + esc(m.engine) + '</b></div>' +
       '<div class="kv"><span>변속기 · 구동</span><b>' + esc(m.transmission) + ' · ' + esc(m.drive) + '</b></div>' +
       '<div class="kv"><span>기본 보증 만료일</span><b>' + warrVal + '</b></div>' +
+      '<div class="kv"><span>연장보증(2년)</span><b' + extCls + '>' + extHTML + '</b></div>' +
+      '<div class="kv"><span>BSI</span><b' + bsiCls + '>' + bsiHTML + '</b></div>' +
       '<div class="kv"><span>최신 확인 주행거리</span><b>' + fmt(m.mileage) + ' km · ' + shortDotDate(m.mileageUpdatedAt) + '</b></div>' +
       '<div class="kv"><span>공식 서비스 이력</span><b>' + esc(m.servicePeriod) + '</b></div>' +
     '</div>' +
@@ -1637,10 +1766,17 @@ function masterInfoHTML(m){
   '</div>';
 }
 function issueAccHTML(m, issue){
-  var body = '<div class="acc-sec"><h4>확인된 내용</h4><ul class="bullet-list">' +
+  var body = '';
+  if (issue.resolved){
+    body += '<div class="acc-note resolved-note">' + icon('check') + '<span><b>해결됨 · 현재 이상 없음 (' + esc(issue.resolvedDate) + ' 확인)</b> — 아래는 해결 전(과거) 증상·수리 이력이에요. 2026.12.22 기준 현재는 이상 없고, 어드바이저 상담 시 근거로 쓸 수 있어요.</span></div>';
+  }
+  body += '<div class="acc-sec"><h4>' + (issue.resolved ? '해결 전 이력 (과거)' : '확인된 내용') + '</h4><ul class="bullet-list">' +
     issue.findings.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+  if (issue.warrantyTip){
+    body += '<div class="acc-tip">' + icon('shield') + '<span><b>보증 매칭</b>' + esc(issue.warrantyTip) + '</span></div>';
+  }
   if (issue.checkpoints && issue.checkpoints.length){
-    body += '<div class="acc-sec"><h4>중점 확인 사항 <em class="need-chip">확인 필요</em></h4><ul class="checkpt-list">' +
+    body += '<div class="acc-sec"><h4>' + (issue.resolved ? '당시 점검 항목 <em class="need-chip past-chip">해결 전 기록</em>' : '중점 확인 사항 <em class="need-chip">확인 필요</em>') + '</h4><ul class="checkpt-list">' +
       issue.checkpoints.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
   }
   if (issue.timeline && issue.timeline.length){
@@ -1654,16 +1790,53 @@ function issueAccHTML(m, issue){
     icon: issue.icon,
     title: issue.title,
     tagline: issue.tagline,
-    right: '<span class="unk">미확인 ' + issue.unknown.length + '</span>'
+    cls: issue.resolved ? 'is-resolved' : '',
+    right: issue.resolved ? '<span class="m-resolved">해결됨</span>' : '<span class="unk">미확인 ' + issue.unknown.length + '</span>'
   }, body);
 }
+function coverageHTML(m){
+  return m.warrantyCoverage.map(function(g){
+    return '<div class="cov-group"><h5>' + esc(g.area) + '</h5><div class="chip-wrap">' +
+      g.items.map(function(it){
+        return '<span class="cov-chip' + (it.star ? ' star' : '') + '">' + (it.star ? '<b>✓</b>' : '') + esc(it.text) + '</span>';
+      }).join('') + '</div></div>';
+  }).join('');
+}
 function warrantyAccHTML(m){
+  var ew = m.extendedWarranty || {};
+  var ex = m.warrantyExclusions;
   var body =
+    '<div class="acc-sec"><h4>안심보증 3.0 가입 상태 <em class="need-chip">일부 확인 필요</em></h4>' +
+      '<div class="warr-box">' +
+        '<div class="warr-row"><span>가입 시기</span><b>' + esc(ew.joined || '') + ' 가입</b></div>' +
+        '<div class="warr-row"><span>안내지 메모</span><b>' + esc(ew.memo || '') + '</b></div>' +
+        '<div class="warr-row"><span>만료 추정</span><b class="est">' + esc(ew.estimate || '') + '</b></div>' +
+        '<div class="warr-row"><span>플랜 · 가격 안내</span><b>' + esc(ew.plans || '') + '</b></div>' +
+        '<div class="warr-sub">' + esc(ew.planNote || '') + '</div>' +
+        '<div class="warr-row"><span>가입 가능 기준</span><b>' + esc(ew.eligibility || '') + '</b></div>' +
+        '<div class="warr-sub">' + esc(ew.eligibilityNote || '') + '</div>' +
+      '</div>' +
+      '<div class="acc-note" style="margin-top:8px">' + icon('info') + '<span><b>확인 필요</b> — 정확한 가입일, 정확한 시작·종료일, 가입 시 주행거리.</span></div>' +
+    '</div>' +
+    '<div class="acc-sec"><h4>BSI 1년 추가 연장 <em class="need-chip">2027.03 만료 예정</em></h4>' +
+      '<div class="warr-box">' +
+        '<div class="warr-row"><span>만료 시점</span><b class="est">2027.03 만료 예정 (정확한 일자 1/16 점검 시 확인)</b></div>' +
+        '<div class="warr-row"><span>D-day 기준</span><b class="est">' + bsiEstimateHTML(m) + ' (기본 보증 만료 2026.03.21 + 1년 기준)</b></div>' +
+        '<div class="warr-row"><span>혜택 조건</span><b>브레이크 패드 경고등 점등 시 무상 교체</b></div>' +
+        '<div class="warr-sub">사용자 확인: BSI 1년 추가 연장 · 2027년 3월까지 · 브레이크 패드 경고등 점등 시 무상 교체</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="acc-sec"><h4>보장 범위 3대 영역 <em class="need-chip">✓ 강조 항목</em></h4>' + coverageHTML(m) + '</div>' +
+    '<div class="acc-sec"><h4 class="unk-h">보장 제외 사항 · 어드바이저 대응 핵심</h4>' +
+      '<ul class="bullet-list excl-list">' + ex.general.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="excl-sub">제외 소모품</div>' +
+      '<div class="chip-wrap">' + ex.consumables.map(function(x){ return '<span class="part-chip excl-chip">' + esc(x) + '</span>'; }).join('') + '</div>' +
+    '</div>' +
     '<div class="acc-sec"><h4>확인된 상담 · 검토 이력</h4>' + timelineHTML(m.warrantyTimeline) + '</div>' +
     '<div class="acc-sec"><h4 class="unk-h">미확인</h4>' + unkListHTML(m.warrantyUnknown) + '</div>';
   return accCard('warranty', {
-    icon:'shield', title:'BMW 보증 · BSI',
-    tagline:'기본 보증 만료 · 연장보증 가입 여부 미확인',
+    icon:'shield', title:'BMW 보증 · BSI · 안심보증 3.0',
+    tagline:'기본 보증 만료 · 안심보증 3.0 2026.03 가입(만료 추정) · BSI 1년 추가 연장',
     right:'<span class="unk">미확인 ' + m.warrantyUnknown.length + '</span>'
   }, body);
 }
@@ -1675,18 +1848,6 @@ function accountAccHTML(m){
     icon:'info', title:'BMW 계정 · 출고 정보',
     tagline:'가입일 ≠ 최초 등록일 · ' + m.accountUnknown.length + '항목 미확인',
     right:'<span class="unk">미확인 ' + m.accountUnknown.length + '</span>'
-  }, body);
-}
-function insuranceAccHTML(m){
-  var totalUnk = m.insurance.unknown.length + m.insurance.accidentUnknown.length;
-  var body =
-    '<div class="acc-sec"><h4>확인된 상담 이력</h4>' + timelineHTML(m.insurance.events) + '</div>' +
-    '<div class="acc-sec"><h4 class="unk-h">계약 관련 미확인</h4>' + unkListHTML(m.insurance.unknown) + '</div>' +
-    '<div class="acc-sec"><h4 class="unk-h">사고 관련 미확인</h4>' + unkListHTML(m.insurance.accidentUnknown) + '</div>';
-  return accCard('insurance', {
-    icon:'car', title:'자동차보험 · ' + m.insurance.company,
-    tagline:'연령한정 특약 상담 · 계약·사고 내역 미확인',
-    right:'<span class="unk">미확인 ' + totalUnk + '</span>'
   }, body);
 }
 function timelineAccHTML(m){
@@ -1729,7 +1890,7 @@ function updateMasterCheckSummary(){
   var el = $('#masterCheckSummary');
   if (!el || !m) return;
   var ms = ensureMasterState(v), done = 0, total = 0;
-  MASTER_CHECK_GROUPS.forEach(function(g){
+  MASTER_SUMMARY_GROUPS.forEach(function(g){
     var items = m.checklist[g].items;
     total += items.length;
     items.forEach(function(_, i){ if (ms.checks[g]['i' + (i+1)]) done++; });
@@ -1750,20 +1911,25 @@ function renderMaster(){
   var body = $('#masterBody');
   if (!body) return;
   if (!m) {
-    body.innerHTML = '<div class="empty-card" style="margin-top:4px"><b>이 차량에는 통합 마스터 요약이 없어요</b>BMW X7 xDrive40i 기본 차량에만 1·2차 통합 마스터 정보(이슈·보증·보험·타임라인·체크리스트)가 들어 있어요. 차량을 BMW X7로 바꾸면 볼 수 있어요.</div>';
+    body.innerHTML = '<div class="empty-card" style="margin-top:4px"><b>이 차량에는 통합 마스터 요약이 없어요</b>BMW X7 xDrive40i 기본 차량에만 1·2차 통합 마스터 정보(이슈·보증·계정·타임라인·체크리스트)가 들어 있어요. 차량을 BMW X7로 바꾸면 볼 수 있어요.</div>';
     return;
   }
   ensureMasterState(v);
+  var sortedIssues = m.issues.slice().sort(function(a, b){ return (a.resolved ? 1 : 0) - (b.resolved ? 1 : 0); });
+  var activeIssueCount = m.issues.filter(function(iss){ return !iss.resolved; }).length;
+  var resolvedIssueCount = m.issues.length - activeIssueCount;
   body.innerHTML =
     masterInfoHTML(m) +
-    '<div class="section-head"><h2>반복 하자 · 주요 이슈</h2><span class="m-count">' + m.issues.length + '건</span></div>' +
-    m.issues.map(function(iss){ return issueAccHTML(m, iss); }).join('') +
-    '<div class="section-head"><h2>보증 · 보험 · 계정</h2></div>' +
-    warrantyAccHTML(m) + accountAccHTML(m) + insuranceAccHTML(m) +
+    '<div class="section-head"><h2>반복 하자 · 주요 이슈</h2><span class="m-count">진행/관찰 ' + activeIssueCount + '건 · <span class="done-num">해결 ' + resolvedIssueCount + '건</span></span></div>' +
+    sortedIssues.map(function(iss){ return issueAccHTML(m, iss); }).join('') +
+    '<div class="section-head"><h2>다음 점검 준비</h2><span class="m-count">2027.01.16</span></div>' +
+    checklistAccHTML(v, m, 'visit') +
+    '<div class="section-head"><h2>보증 · 계정</h2></div>' +
+    warrantyAccHTML(m) + accountAccHTML(m) +
     '<div class="section-head"><h2>추가 정비 타임라인</h2><span class="m-count">요약본 ' + m.timeline.length + '건</span></div>' +
     timelineAccHTML(m) + partsAccHTML(m) +
     '<div class="section-head"><h2>체크리스트</h2><span class="m-count" id="masterCheckSummary"></span></div>' +
-    MASTER_CHECK_GROUPS.map(function(g){ return checklistAccHTML(v, m, g); }).join('') +
+    MASTER_SUMMARY_GROUPS.map(function(g){ return checklistAccHTML(v, m, g); }).join('') +
     '<p class="list-note">이슈·보증 요약은 어드바이저 상담용 참고 자료예요. 체크박스와 메모는 이 기기에 저장되고, 미확인 항목은 원본 서류로 확인한 뒤 체크해 주세요.</p>';
   updateMasterCheckSummary();
 }
