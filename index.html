@@ -1898,7 +1898,7 @@ function warrantySummaryHTML(m){
     '<div class="w-sum-item">' +
       '<div class="ws-head"><span class="ws-k">BSI 1년 추가 연장</span>' +
       '<b class="ws-v est">' + (bsi ? '<small>약</small>' + bsi.text : '–') + '</b></div>' +
-      '<div class="ws-note">' + esc(m.bsiExpiry || '') + ' · ' + (m.bsiEstimateEnd ? dotDate(m.bsiEstimateEnd) + ' 추정' : '일자 미확인') + ' · 브레이크 패드 경고등 점등 시 무상 교체</div>' +
+      '<div class="ws-note">' + esc(m.bsiExpiry || '') + ' · ' + (m.bsiEstimateEnd ? dotDate(m.bsiEstimateEnd) + ' 추정' : '일자 미확인') + ' · ' + esc(m.bsiCondition || '') + '</div>' +
     '</div>' +
   '</div>';
 }
